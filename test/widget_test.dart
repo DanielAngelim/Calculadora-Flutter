@@ -7,13 +7,11 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'package:calculadora_flutter/main.dart';
-
+import 'package:calculadora_flutter/screens/calculator.dart';
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const Calculator());
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
