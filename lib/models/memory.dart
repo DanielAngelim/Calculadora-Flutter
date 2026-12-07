@@ -1,19 +1,104 @@
-class Memory{
+class Memory {
   String _value = '0';
+  String _previousValue = '';
+  String _atualOperation = '';
+  List<String> operations = ['/', 'X', 'x', '-', '+'];
 
-  void applyComand(String comand){
-    if(comand == 'AC'){
-      _allClear();
-    }else{
-    _value += comand;
+  void applyComand(String comand) {
+    if (operations.contains(comand)) {
+      _previousValue = _value;
+      _value = '0';
+      _atualOperation = comand;
+      return;
     }
+    switch (comand) {
+      case 'AC':
+        _allClear();
+        break;
+      case 'C':
+        if (_value == '' || _value == '0') return;
+        _value = _value.substring(0, _value.length - 1);
+        break;
+      case '=':
+        if (_previousValue != '' && _atualOperation != '') {
+          equals();
+          _previousValue = '';
+          _atualOperation = '';
+        }
+        break;
+      case ',':
+        if (_value.contains('.')) return;
+        _value += '.';
+        break;
+      case '%':
+        _value = format(double.parse(_value) / 100);
+      case '+/-':
+        _value = format(double.parse(_value) * (-1));
+        break;
+      default:
+        if (_value == '0') {
+          _value = comand;
+        } else {
+          _value += comand;
+        }
+        break;
+    }
+    if (_value == '') _value = '0';
   }
 
-  void _allClear(){
+  void _allClear() {
     _value = '0';
   }
 
-  String getValue(){
+  double soma(double num1, double num2) {
+    return num1 + num2;
+  }
+
+  double subtracao(double num1, double num2) {
+    return num1 - num2;
+  }
+
+  double divisao(double num1, double num2) {
+    return num1 / num2;
+  }
+
+  double multiplicacao(double num1, double num2) {
+    return num1 * num2;
+  }
+
+  void equals() {
+    double num1 = double.parse(_previousValue);
+    double num2 = double.parse(_value);
+    double temp = 0;
+    switch (_atualOperation) {
+      case '+':
+        temp = soma(num1, num2);
+        _value = format(temp);
+        break;
+      case '-':
+        temp = subtracao(num1, num2);
+        _value = format(temp);
+        break;
+      case '/':
+        temp = divisao(num1, num2);
+        _value = format(temp);
+        break;
+      case 'x':
+        temp = multiplicacao(num1, num2);
+        _value = format(temp);
+        break;
+      default:
+        return;
+    }
+  }
+
+  String format(double num) {
+    int temp = num.round();
+    if (num == temp) return temp.toString();
+    return num.toString();
+  }
+
+  String getValue() {
     return _value;
   }
 }
