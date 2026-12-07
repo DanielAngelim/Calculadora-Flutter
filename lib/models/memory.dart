@@ -28,7 +28,7 @@ class Memory {
         break;
       case ',':
         if (_value.contains('.')) return;
-        _value += '.';
+        _value += ',';
         break;
       case '%':
         _value = format(double.parse(_value) / 100);
@@ -67,8 +67,8 @@ class Memory {
   }
 
   void equals() {
-    double num1 = double.parse(_previousValue);
-    double num2 = double.parse(_value);
+    double num1 = double.parse(_previousValue.replaceFirst(',', '.'));
+    double num2 = double.parse(_value.replaceFirst(',', '.'));
     double temp = 0;
     switch (_atualOperation) {
       case '+':
@@ -95,7 +95,7 @@ class Memory {
   String format(double num) {
     int temp = num.round();
     if (num == temp) return temp.toString();
-    return num.toString();
+    return num.toString().replaceFirst('.', ',');
   }
 
   String getValue() {
