@@ -93,9 +93,13 @@ class Memory {
   }
 
   String format(double num) {
-    int temp = num.round();
-    if (num == temp) return temp.toString();
-    return num.toString().replaceFirst('.', ',');
+    String text = num.toStringAsFixed(10);
+
+    if (text.contains('.')) {
+      text = text.replaceAll(RegExp(r'0+$'), '');
+      text = text.replaceAll(RegExp(r'\.$'), '');
+    }
+    return text.replaceFirst('.',',');
   }
 
   String getValue() {
